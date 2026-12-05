@@ -203,7 +203,7 @@ export const forgotPassword = catchAsyncError(async (req, res, next)=>{
     ${resetUrl} if you have not requested this email, then ignore it.`
     
     try {
-        sendEmail({
+        await sendEmail({
             email:user.email,
             subject:"Pharmonics password recovery",
             message

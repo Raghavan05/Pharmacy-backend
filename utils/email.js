@@ -1,28 +1,24 @@
 const sendEmail = async (options) => {
   const payload = {
-    sender: {
-      name: process.env.SMTP_FROM_NAME || "Pharmonics",
-      email: process.env.SMTP_FROM_EMAIL,
-    },
-    to: [{ email: options.email }],
+    from: process.env.RESEND_FROM_EMAIL || "Pharmonics <onboarding@resend.dev>",
+    to: [options.email],
     subject: options.subject,
-    ...(options.html ? { htmlContent: options.html } : {}),
-    ...(options.message ? { textContent: options.message } : {}),
+    ...(options.html ? { html: options.html } : {}),
+    ...(options.message ? { text: options.message } : {}),
   };
 
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+  const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
-      "accept": "application/json",
-      "api-key": process.env.BREVO_API_KEY,
-      "content-type": "application/json",
+      "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
     const errorText = await response.text();
-    throw new Error(`Brevo API error (${response.status}): ${errorText}`);
+    throw new Error(`Resend API error (${response.status}): ${errorText}`);
   }
 };
 
