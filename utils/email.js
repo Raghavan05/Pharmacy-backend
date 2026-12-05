@@ -1,25 +1,29 @@
-import nodemailer from 'nodemailer'
+const sendEmail = async (options) => {
+  const payload = {
+    sender: {
+      name: process.env.SMTP_FROM_NAME || "Pharmonics",
+      email: process.env.SMTP_FROM_EMAIL,
+    },
+    to: [{ email: options.email }],
+    subject: options.subject,
+    ...(options.html ? { htmlContent: options.html } : {}),
+    ...(options.message ? { textContent: options.message } : {}),
+  };
 
-const sendEmail = async options=>{
-    const transport = {
-        host:process.env.SMTP_HOST,
-        port:process.env.SMTP_PORT,
-        auth:{
-            user:process.env.SMTP_USER,
-            pass:process.env.SMTP_PASS
-        }
-    }
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "accept": "application/json",
+      "api-key": process.env.BREVO_API_KEY,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
 
-    const transporter = nodemailer.createTransport(transport)
-    const message = {
-        from : `${process.env.SMTP_FROM_NAME}<${process.env.SMTP_FROM_EMAIL}>`,
-        to : options.email,
-        subject: options.subject,
-        text:options.message,
-        html : options.html,
-    }
-    await transporter.sendMail(message);
-
-}
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Brevo API error (${response.status}): ${errorText}`);
+  }
+};
 
 export default sendEmail;
