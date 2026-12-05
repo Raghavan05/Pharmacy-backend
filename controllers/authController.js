@@ -41,10 +41,47 @@ export const registerUser = catchAsyncError(async (req, res, next) => {
 
     // Create the verification message
     const message = `
-    <p>Hello ${name},</p>
-    <p>Please verify your email by clicking on the following button:</p>
-    <a href="${verificationUrl}" target="_blank" style="display: inline-block; background-color: #007bff; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Verify Email</a>
-`;
+    <!DOCTYPE html>
+    <html>
+    <body style="margin:0;padding:0;background-color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f7fb;padding:40px 16px;">
+        <tr>
+          <td align="center">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.08);">
+              <tr>
+                <td style="background:linear-gradient(135deg,#0ea5e9,#2563eb);padding:28px 32px;text-align:center;">
+                  <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;letter-spacing:0.3px;">Pharmonics</h1>
+                  <p style="margin:6px 0 0;color:#e0f2fe;font-size:13px;">Your Trusted Online Pharmacy</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:32px;">
+                  <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px;font-weight:600;">Verify your email address</h2>
+                  <p style="margin:0 0 16px;color:#334155;font-size:15px;line-height:1.6;">Hello <strong>${name}</strong>,</p>
+                  <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.6;">Thanks for signing up for Pharmonics! Please confirm your email address by clicking the button below to activate your account.</p>
+                  <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 auto 24px;">
+                    <tr>
+                      <td align="center" style="border-radius:8px;background-color:#2563eb;">
+                        <a href="${verificationUrl}" target="_blank" style="display:inline-block;padding:13px 28px;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;">Verify Email</a>
+                      </td>
+                    </tr>
+                  </table>
+                  <p style="margin:0 0 8px;color:#64748b;font-size:13px;line-height:1.5;">If the button doesn't work, copy and paste this link into your browser:</p>
+                  <p style="margin:0;word-break:break-all;font-size:12px;"><a href="${verificationUrl}" target="_blank" style="color:#2563eb;text-decoration:underline;">${verificationUrl}</a></p>
+                </td>
+              </tr>
+              <tr>
+                <td style="background-color:#f8fafc;padding:18px 32px;text-align:center;border-top:1px solid #e2e8f0;">
+                  <p style="margin:0;color:#94a3b8;font-size:12px;">If you didn't create a Pharmonics account, you can safely ignore this email.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+    `;
     // Send verification email
     try {
         await sendEmail({

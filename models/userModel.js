@@ -10,7 +10,7 @@ const userSchema = new mongoose.Schema({
     age: {type: Number, required: [true, 'Please enter DOB']},
     address: {type: String},
     number: {type: Number, required: [true, 'Please enter Mobile number']},
-    password: {type: String, required: [true, 'Please enter password'], maxLength: [8, 'Password cannot exceed 8 characters'], select: false},
+    password: {type: String, required: [true, 'Please enter password'], maxLength: [64, 'Password cannot exceed 64 characters'], select: false},
     avatar: {type: String, default: 'user'},
     prescription: {type: String},
     role: {type: String, default: 'user'},
